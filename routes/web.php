@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IngredientController;
@@ -11,9 +10,7 @@ use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\QualityInspectionController;
 use App\Http\Controllers\InspectorController;
 
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
+Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware(['auth'])->group(function () {
 
